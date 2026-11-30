@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   
   <title>Muhammed Anzil | Python Django Full Stack Developer</title>
-  <link rel="icon" type="image/png" href="dp.png">
   <meta name="title" content="Muhammed Anzil | Python Django Full Stack Developer">
   <meta name="description" content="Portfolio of Muhammed Anzil, a Python Django Full Stack Developer based in Kerala, India.">
-  <meta name="keywords" content="Muhammed Anzil, Full Stack Developer, Python Developer Kerala, Django Developer, Anzil Pk">
+  <meta name="keywords" content="Muhammed Anzil, Full Stack Developer, Python Developer Kerala, Django Developer">
   <meta name="author" content="Muhammed Anzil">
-  <meta name="google-site-verification" content="LFB6PsZlz0SYGsk-Jd7Z_9BeyhuhDheGXj5D-QjxAyE" />
 
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="website">
@@ -166,6 +164,14 @@
     /* About */
     .about-text { font-size: 1.3rem; text-align: justify; }
 
+    /* Experience & Education Shared Timeline */
+    .edu-item { margin-top: 2rem; margin-bottom: 2.5rem; border-left: 2px solid rgba(173, 255, 47, 0.3); padding-left: 2rem; position: relative; }
+    .edu-item::before { content: ''; position: absolute; left: -7px; top: 0; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
+    .edu-title { font-family: var(--font-display); font-size: 2.5rem; color: #fff; margin-bottom: 0.2rem; letter-spacing: 1px; }
+    .edu-org { font-size: 1.2rem; color: #ccc; margin-bottom: 0.5rem; }
+    .edu-date { color: var(--accent); font-weight: 500; letter-spacing: 1px; }
+    .edu-desc { margin-top: 0.8rem; font-size: 1.05rem; color: #b3b3b3; }
+
     /* Projects */
     .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 2rem; }
     .project-img-wrapper { position: relative; overflow: hidden; border: 1px solid rgba(173, 255, 47, 0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
@@ -191,23 +197,23 @@
     .pill { padding: 0.6rem 1.4rem; border: 1px solid rgba(255,255,255,0.2); font-size: 0.95rem; color: #ccc; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 0.5rem; background: rgba(0,0,0,0.5); }
     .pill:hover { border-color: var(--accent); color: #000; background: var(--accent); font-weight: 600; transform: translateY(-3px); }
 
-    /* Education */
-    .edu-item { margin-top: 2rem; margin-bottom: 2.5rem; border-left: 2px solid rgba(173, 255, 47, 0.3); padding-left: 2rem; position: relative; }
-    .edu-item::before { content: ''; position: absolute; left: -7px; top: 0; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
-    .edu-title { font-family: var(--font-display); font-size: 2.5rem; color: #fff; margin-bottom: 0.2rem; letter-spacing: 1px; }
-    .edu-org { font-size: 1.2rem; color: #ccc; margin-bottom: 0.5rem; }
-    .edu-date { color: var(--accent); font-weight: 500; letter-spacing: 1px; }
-
     /* Contact */
     .contact-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; width: 100%; }
-    .contact-wrapper p { font-size: 1.5rem; margin: 0 auto 2.5rem auto; line-height: 1.6; }
+    .contact-wrapper p { font-size: 1.4rem; margin: 0 auto 2rem auto; line-height: 1.6; }
     
     .btn-solid { 
       background: var(--accent); color: #000; padding: 1.2rem 3rem; font-size: 1.2rem; 
       font-weight: 700; border: none; letter-spacing: 3px; font-family: var(--font-display); 
-      transition: all 0.3s ease; margin-bottom: 4rem; 
+      transition: all 0.3s ease; margin-bottom: 2rem; 
     }
     .btn-solid:hover { background: #fff; color: #000; box-shadow: 0 0 25px rgba(255,255,255,0.5); transform: scale(1.05); }
+
+    .contact-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
     
     footer { position: absolute; bottom: 20px; width: 100%; text-align: center; font-size: 0.85rem; color: #666; letter-spacing: 2px; left: 0; text-transform: uppercase; padding: 0 1rem;}
 
@@ -234,7 +240,6 @@
       }
       .hero-image {
         max-height: 45vh;
-        /* Re-adjust mask height for mobile proportions if needed */
         -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
         mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
       }
@@ -246,7 +251,9 @@
       .about-text { font-size: 1.1rem; }
       .content-wrapper { padding: 0 1rem; }
       .huge-heading { font-size: 28vw; }
-      .contact-wrapper p { font-size: 1.1rem; padding: 0 1rem; }
+      .contact-wrapper p { font-size: 1.1rem; padding: 0 1rem; margin-bottom: 1.5rem; }
+      .btn-solid { margin-bottom: 1.5rem; padding: 1rem 2.5rem; }
+      .contact-socials { gap: 1rem; margin-bottom: 2.5rem; }
     }
   </style>
 </head>
@@ -261,11 +268,12 @@
   <div class="nav-dots">
     <div class="nav-dot active" data-label="Home" onclick="scrollToSection(0)"></div>
     <div class="nav-dot" data-label="About" onclick="scrollToSection(1)"></div>
-    <div class="nav-dot" data-label="Projects" onclick="scrollToSection(2)"></div>
+    <div class="nav-dot" data-label="Experience" onclick="scrollToSection(2)"></div>
     <div class="nav-dot" data-label="Skills" onclick="scrollToSection(3)"></div>
-    <div class="nav-dot" data-label="Languages" onclick="scrollToSection(4)"></div>
+    <div class="nav-dot" data-label="Projects" onclick="scrollToSection(4)"></div>
     <div class="nav-dot" data-label="Education" onclick="scrollToSection(5)"></div>
-    <div class="nav-dot" data-label="Contact" onclick="scrollToSection(6)"></div>
+    <div class="nav-dot" data-label="Languages" onclick="scrollToSection(6)"></div>
+    <div class="nav-dot" data-label="Contact" onclick="scrollToSection(7)"></div>
   </div>
 
   <main class="scroll-container" id="scrollContainer">
@@ -313,12 +321,55 @@
       <div class="content-wrapper">
         <h3>About Me</h3>
         <p class="about-text">
-          I am a Python Django Full Stack Developer with hands-on experience building robust, responsive web applications. My technical foundation spans across modern frontend design using HTML, CSS, JavaScript, and Bootstrap, to secure and efficient backend architecture utilizing Django, Django ORM, REST API, and MySQL databases. I am deeply passionate about writing clean, maintainable code, solving complex architectural problems, and continuously adapting to the latest web technologies.
+          I am a Python Django Full Stack Developer with hands-on experience building robust, responsive web applications. My technical foundation spans across modern frontend design using React, HTML, CSS, JavaScript, and Bootstrap, to secure and efficient backend architecture utilizing Django, Django ORM, REST API, and MySQL databases. I am deeply passionate about writing clean, maintainable code, solving complex architectural problems, and continuously adapting to the latest web technologies.
         </p>
       </div>
     </section>
 
-    <!-- 3. PROJECTS SECTION -->
+    <!-- 3. EXPERIENCE SECTION -->
+    <section class="section" id="experience">
+      <div class="huge-heading">EXPERIENCE</div>
+      <div class="content-wrapper">
+        <h3>Experience</h3>
+        
+        <div class="edu-item interactive">
+          <div class="edu-title">Python Full Stack Developer Intern</div>
+          <div class="edu-org">Luminar Technolab</div>
+          <div class="edu-date">June 2026 - Present</div>
+          <p class="edu-desc">
+            Developed end-to-end full-stack web applications utilizing Python, Django, REST APIs, and modern frontend technologies including React JS, HTML, CSS, and JavaScript.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS SECTION -->
+    <section class="section" id="skills">
+      <div class="huge-heading">SKILLS</div>
+      <div class="content-wrapper">
+        <h3>Technical Arsenal</h3>
+        <div class="skill-block" style="margin-top: 2rem;">
+          <div class="pill-container" style="gap: 1rem;">
+            <span class="pill interactive"><i class="ri-python-line"></i> Python</span>
+            <span class="pill interactive"><i class="ri-javascript-line"></i> JavaScript</span>
+            <span class="pill interactive"><i class="ri-code-s-slash-line"></i> C</span>
+            <span class="pill interactive"><i class="ri-code-s-slash-line"></i> C++</span>
+            <span class="pill interactive"><i class="ri-reactjs-line"></i> React</span>
+            <span class="pill interactive">Django</span>
+            <span class="pill interactive">Django ORM</span>
+            <span class="pill interactive">REST API</span>
+            <span class="pill interactive"><i class="ri-html5-line"></i> HTML</span>
+            <span class="pill interactive"><i class="ri-css3-line"></i> CSS</span>
+            <span class="pill interactive"><i class="ri-layout-row-line"></i> Bootstrap</span>
+            <span class="pill interactive"><i class="ri-database-2-line"></i> MySQL</span>
+            <span class="pill interactive"><i class="ri-git-branch-line"></i> Git</span>
+            <span class="pill interactive"><i class="ri-github-fill"></i> GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS SECTION -->
     <section class="section" id="projects">
       <div class="huge-heading">WORK</div>
       <div class="content-wrapper">
@@ -328,12 +379,13 @@
             <img src="homzo.jpeg" alt="E-Commerce Project Preview" />
           </div>
           <div class="project-info">
-            <h4>E-Commerce Web App</h4>
+            <h4>E-Commerce Web Application</h4>
             <span class="project-tech">Python · Django · MySQL · JS</span>
             <ul>
-              <li>Developed a comprehensive, full-stack e-commerce web application utilizing the Django framework.</li>
-              <li>Engineered secure user authentication, dynamic product management, and functional shopping cart.</li>
-              <li>Integrated a MySQL database for efficient data storage and rapid querying.</li>
+              <li>Developed a full-stack e-commerce web application using <strong>Python</strong> and <strong>Django (MVT architecture)</strong> with a responsive frontend built in <strong>HTML5, CSS3, JavaScript, and Bootstrap</strong>.</li>
+              <li>Engineered secure <strong>user authentication</strong>, <strong>CRUD operations</strong> for dynamic product management, and a session-based shopping cart and checkout workflow.</li>
+              <li>Designed and integrated a relational <strong>MySQL</strong> database using <strong>Django ORM</strong> for optimized querying, order tracking, and reliable data management.</li>
+              <li><strong>Tech Stack:</strong> Python, Django, Django ORM, MySQL, JavaScript, HTML5, CSS3, Bootstrap, Git.</li>
             </ul>
             <div class="btn-group">
               <a href="#" class="btn interactive"><i class="ri-external-link-line"></i> Live Site</a>
@@ -344,59 +396,23 @@
       </div>
     </section>
 
-    <!-- 4. SKILLS SECTION -->
-    <section class="section" id="skills">
-      <div class="huge-heading">SKILLS</div>
+    <!-- 6. EDUCATION SECTION -->
+    <section class="section" id="education">
+      <div class="huge-heading">EDUCATION</div>
       <div class="content-wrapper">
-        <h3>Technical Arsenal</h3>
-        <div class="skills-container">
-          
-          <div>
-            <div class="skill-block">
-              <h5>Languages</h5>
-              <div class="pill-container">
-                <span class="pill interactive"><i class="ri-python-line"></i> Python</span>
-                <span class="pill interactive"><i class="ri-javascript-line"></i> JavaScript</span>
-              </div>
-            </div>
-
-            <div class="skill-block">
-              <h5>Backend & Frameworks</h5>
-              <div class="pill-container">
-                <span class="pill interactive">Django</span>
-                <span class="pill interactive">Django ORM</span>
-                <span class="pill interactive">REST API</span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div class="skill-block">
-              <h5>Frontend</h5>
-              <div class="pill-container">
-                <span class="pill interactive"><i class="ri-html5-line"></i> HTML</span>
-                <span class="pill interactive"><i class="ri-css3-line"></i> CSS</span>
-                <span class="pill interactive"><i class="ri-layout-row-line"></i> Bootstrap</span>
-              </div>
-            </div>
-
-            <div class="skill-block">
-              <h5>Database & Tools</h5>
-              <div class="pill-container">
-                <span class="pill interactive"><i class="ri-database-2-line"></i> MySQL</span>
-                <span class="pill interactive"><i class="ri-git-branch-line"></i> Git</span>
-                <span class="pill interactive"><i class="ri-github-fill"></i> GitHub</span>
-              </div>
-            </div>
-          </div>
-
+        <h3>Education</h3>
+        
+        <div class="edu-item interactive">
+          <div class="edu-title">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-org">WMO Arts and Science College, Kappumchal (Kannur University)</div>
+          <div class="edu-date">June 2023 - April 2026</div>
         </div>
       </div>
     </section>
 
-    <!-- 5. LANGUAGES SECTION -->
+    <!-- 7. LANGUAGES SECTION -->
     <section class="section" id="languages">
-      <div class="huge-heading">LINGO</div>
+      <div class="huge-heading">LANGUAGES</div>
       <div class="content-wrapper">
         <h3>Spoken Languages</h3>
         <p style="margin-bottom: 2rem;">Fluent communication for seamless collaboration.</p>
@@ -410,29 +426,9 @@
       </div>
     </section>
 
-    <!-- 6. EDUCATION SECTION -->
-    <section class="section" id="education">
-      <div class="huge-heading">EDU</div>
-      <div class="content-wrapper">
-        <h3>Education</h3>
-        
-        <div class="edu-item interactive">
-          <div class="edu-title">Bachelor of Computer Applications (BCA)</div>
-          <div class="edu-org">WMO Arts and Science College, Kappumchal</div>
-          <div class="edu-date">June 2023 - April 2026</div>
-        </div>
-
-        <div class="edu-item interactive">
-          <div class="edu-title">Python Full Stack - React JS</div>
-          <div class="edu-org">Luminar Technolab</div>
-          <div class="edu-date">June 2026</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. CONTACT SECTION -->
+    <!-- 8. CONTACT SECTION -->
     <section class="section" id="contact">
-      <div class="huge-heading">HELLO</div>
+      <div class="huge-heading">CONTACTS</div>
       <div class="content-wrapper contact-wrapper">
         <h3>Let's Connect</h3>
         <p>
@@ -441,6 +437,21 @@
         <a href="https://wa.me/917510423936?text=Hi%20Anzil,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" class="btn btn-solid interactive" target="_blank">
           <i class="ri-whatsapp-line" style="margin-right: 8px;"></i> SAY HELLO
         </a>
+
+        <div class="contact-socials">
+          <a href="mailto:muhammedanzil.official@gmail.com" class="social-link interactive" aria-label="Email" title="Email Me">
+            <i class="ri-mail-line"></i>
+          </a>
+          <a href="tel:+917510423936" class="social-link interactive" aria-label="Phone" title="Call Me">
+            <i class="ri-phone-line"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammed-anzil-2562a840a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link interactive" aria-label="LinkedIn" target="_blank">
+            <i class="ri-linkedin-fill"></i>
+          </a>
+          <a href="https://www.instagram.com/anzil.muhammd?igsh=MWNocDkyeDU4aHlsMQ==&igsi=MWNocDkyeDU4aHlsMQ==" class="social-link interactive" aria-label="Instagram" target="_blank">
+            <i class="ri-instagram-line"></i>
+          </a>
+        </div>
       </div>
       <footer>
         © <span id="year"></span> Muhammed Anzil. Crafted with precision.
