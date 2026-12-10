@@ -2,13 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
   <title>Muhammed Anzil | Python Django Full Stack Developer</title>
   <meta name="title" content="Muhammed Anzil | Python Django Full Stack Developer">
   <meta name="description" content="Portfolio of Muhammed Anzil, a Python Django Full Stack Developer based in Kerala, India.">
-  <meta name="keywords" content="Muhammed Anzil, Full Stack Developer, Python Developer Kerala, Django Developer">
+  <meta name="keywords" content="Muhammed Anzil, Full Stack Developer, Python Developer Kerala, Django Developer, Next.js, React, DRF">
   <meta name="author" content="Muhammed Anzil">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=2">
+  <link rel="manifest" href="/manifest.json">
 
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="website">
@@ -16,6 +22,22 @@
   <meta property="og:title" content="Muhammed Anzil | Python Django Full Stack Developer">
   <meta property="og:description" content="Explore the professional portfolio of Muhammed Anzil, featuring full-stack web development projects and skills.">
   <meta property="og:image" content="https://muhammedanzil.vercel.app/googleimage.png">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Person",
+    "name": "Muhammed Anzil",
+    "jobTitle": "Python Django Full Stack Developer",
+    "image": "https://muhammedanzil.vercel.app/googleimage.png",
+    "url": "https://muhammedanzil.vercel.app/",
+    "sameAs": [
+      "https://github.com/Muhammed-anzil",
+      "https://www.linkedin.com/in/muhammed-anzil-2562a840a"
+    ]
+  }
+  </script>
 
   <!-- Massive & Elegant Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +50,6 @@
       --bg: #000000;
       --text: #ffffff;
       --text-muted: #a0a0a0;
-      /* Vibrant Green */
       --accent: rgb(173, 255, 47);
       --font-display: 'Bebas Neue', sans-serif;
       --font-body: 'Outfit', sans-serif;
@@ -98,14 +119,14 @@
 
     /* TYPOGRAPHY */
     h1 { font-family: var(--font-display); font-size: clamp(4rem, 10vw, 9rem); line-height: 0.9; margin-bottom: 0.5rem; letter-spacing: 2px; }
-    h2 { font-size: 1.5rem; font-weight: 400; color: var(--text-muted); margin-bottom: 2rem; font-family: var(--font-body); letter-spacing: 3px; text-transform: uppercase; }
+    h2 { font-size: 1.5rem; font-weight: 400; color: var(--text-muted); margin-bottom: 1.6rem; font-family: var(--font-body); letter-spacing: 3px; text-transform: uppercase; }
     h3 { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 5rem); margin-bottom: 1rem; color: var(--accent); letter-spacing: 2px; display: inline-block; border-bottom: 3px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
     p { font-size: 1.1rem; line-height: 1.8; color: #d1d5db; font-weight: 300; max-width: 800px; }
     a { color: var(--accent); text-decoration: none; transition: color 0.3s ease; }
     a:hover { color: #fff; }
 
     /* =========================================
-       HERO LAYOUT (Split Image and Text) 
+       HERO LAYOUT
        ========================================= */
     .hero-layout {
       display: flex;
@@ -114,85 +135,238 @@
       gap: 3rem;
       width: 100%;
     }
-    .hero-text-box {
-      flex: 1.2;
-      text-align: left;
-    }
+    .hero-text-box { flex: 1.2; text-align: left; }
     .hero-greeting {
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      color: #a0a0a0;
-      margin-bottom: 1rem;
-      font-weight: 500;
+      text-transform: uppercase; letter-spacing: 4px; color: #a0a0a0;
+      margin-bottom: 1rem; font-weight: 500;
     }
     .highlight { color: var(--accent); font-family: var(--font-display); font-size: 1.1em; letter-spacing: 2px; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .btn-cv {
+      padding: 0.85rem 1.8rem;
+      border: 1px solid var(--accent);
+      background: rgba(173, 255, 47, 0.08);
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: all 0.3s ease;
+    }
+    .btn-cv:hover {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 18px rgba(173, 255, 47, 0.45);
+      transform: translateY(-3px);
+    }
     
     .social-links { 
-      display: flex; justify-content: flex-start; gap: 1.5rem; margin-top: 2.5rem; 
+      display: flex; justify-content: flex-start; gap: 1rem; flex-wrap: wrap;
     }
     .social-link { 
-      width: 55px; height: 55px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); 
-      display: flex; align-items: center; justify-content: center; font-size: 1.4rem; 
+      width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); 
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; 
       color: var(--text); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(5px); background: rgba(0,0,0,0.3);
     }
-    .social-link:hover { border-color: var(--accent); background: var(--accent); color: #000; transform: translateY(-8px) scale(1.1); box-shadow: 0 10px 20px rgba(173, 255, 47, 0.3); }
+    .social-link:hover { border-color: var(--accent); background: var(--accent); color: #000; transform: translateY(-6px) scale(1.08); box-shadow: 0 10px 20px rgba(173, 255, 47, 0.3); }
 
-    .hero-image-box {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    
+    .hero-image-box { flex: 1; display: flex; justify-content: center; align-items: center; }
     .hero-image {
-      max-width: 100%;
-      height: auto;
-      max-height: 75vh;
-      object-fit: contain;
+      max-width: 100%; height: auto; max-height: 75vh; object-fit: contain;
       filter: drop-shadow(0 15px 30px rgba(0,0,0,0.8));
       animation: floatImg 6s ease-in-out infinite;
-      /* Smooth gradient fade at the bottom so it blends with the background */
       -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
       mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
     }
-    
-    @keyframes floatImg {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-15px); }
+    @keyframes floatImg { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+    /* HERO SCROLL INDICATOR */
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      z-index: 15;
+      background: none;
+      border: none;
+      animation: cuePulse 2s ease-in-out infinite;
+    }
+    .scroll-cue i { font-size: 1.2rem; color: var(--accent); }
+    @keyframes cuePulse {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.65; }
+      50% { transform: translate(-50%, 6px); opacity: 1; }
     }
 
     /* About */
     .about-text { font-size: 1.3rem; text-align: justify; }
 
     /* Experience & Education Shared Timeline */
-    .edu-item { margin-top: 2rem; margin-bottom: 2.5rem; border-left: 2px solid rgba(173, 255, 47, 0.3); padding-left: 2rem; position: relative; }
+    .edu-item { margin-top: 1.8rem; margin-bottom: 2rem; border-left: 2px solid rgba(173, 255, 47, 0.3); padding-left: 2rem; position: relative; }
     .edu-item::before { content: ''; position: absolute; left: -7px; top: 0; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
     .edu-title { font-family: var(--font-display); font-size: 2.5rem; color: #fff; margin-bottom: 0.2rem; letter-spacing: 1px; }
     .edu-org { font-size: 1.2rem; color: #ccc; margin-bottom: 0.5rem; }
     .edu-date { color: var(--accent); font-weight: 500; letter-spacing: 1px; }
     .edu-desc { margin-top: 0.8rem; font-size: 1.05rem; color: #b3b3b3; }
 
-    /* Projects */
-    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 2rem; }
-    .project-img-wrapper { position: relative; overflow: hidden; border: 1px solid rgba(173, 255, 47, 0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-    .project-img-wrapper img { width: 100%; height: 350px; object-fit: cover; filter: grayscale(100%); transition: all 0.6s ease; }
-    .project-img-wrapper:hover img { filter: grayscale(0%); transform: scale(1.08); }
-    .project-img-wrapper::after { content:''; position: absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); pointer-events:none; }
+    .lang-inline-block {
+      margin-top: 2.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .lang-inline-block h5 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 0.9rem;
+    }
+
+    /* =========================================
+       3D DEPTH DECK / COVERFLOW AUTO-SLIDER
+       ========================================= */
+    .projects-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .projects-header h3 { margin-bottom: 0; }
+
+    .project-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .project-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .project-tab {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-muted);
+      padding: 0.5rem 1.1rem;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+    .project-tab:hover { border-color: var(--accent); color: #fff; }
+    .project-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000;
+      box-shadow: 0 0 15px rgba(173, 255, 47, 0.35);
+    }
+
+    .deck-arrow {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.6);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.25s ease;
+    }
+    .deck-arrow:hover {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    .coverflow-stage {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .coverflow-card {
+      position: absolute;
+      width: 82%;
+      max-width: 880px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.6rem;
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(173, 255, 47, 0.22);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.65s ease,
+                  filter 0.65s ease,
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .coverflow-card.is-active {
+      transform: translateX(0) translateZ(40px) scale(1) rotateY(0deg);
+      opacity: 1; z-index: 3; filter: blur(0px);
+      border-color: rgba(173, 255, 47, 0.55);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(173, 255, 47, 0.14);
+    }
+    .coverflow-card.is-prev {
+      transform: translateX(-52%) translateZ(-120px) scale(0.8) rotateY(24deg);
+      opacity: 0.38; z-index: 2; filter: blur(1.5px); cursor: pointer;
+    }
+    .coverflow-card.is-prev:hover { opacity: 0.65; border-color: var(--accent); }
+    .coverflow-card.is-next {
+      transform: translateX(52%) translateZ(-120px) scale(0.8) rotateY(-24deg);
+      opacity: 0.38; z-index: 2; filter: blur(1.5px); cursor: pointer;
+    }
+    .coverflow-card.is-next:hover { opacity: 0.65; border-color: var(--accent); }
+    .coverflow-card:not(.is-active) a { pointer-events: none; }
+
+    .project-img-wrapper { position: relative; overflow: hidden; border: 1px solid rgba(173, 255, 47, 0.2); box-shadow: 0 15px 30px rgba(0,0,0,0.5); background: #0a0a0a; }
+    .project-img-wrapper img { width: 100%; height: 290px; object-fit: cover; filter: grayscale(100%); transition: all 0.6s ease; display: block; }
+    .coverflow-card.is-active .project-img-wrapper img { filter: grayscale(0%); }
+    .coverflow-card.is-active .project-img-wrapper:hover img { transform: scale(1.06); }
+    .project-img-wrapper::after { content:''; position: absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,0.75), transparent); pointer-events:none; }
     
-    .project-info h4 { font-family: var(--font-display); font-size: 3rem; margin-bottom: 0.5rem; color: #fff; letter-spacing: 1px; }
-    .project-tech { color: var(--accent); font-size: 0.95rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; display: block; }
-    .project-info ul { list-style: none; margin-bottom: 1.5rem; }
-    .project-info li { position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; font-size: 1rem; color: #b3b3b3; font-weight: 300; }
-    .project-info li::before { content: '►'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; top: 4px; }
+    .project-info h4 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 0.3rem; color: #fff; letter-spacing: 1px; line-height: 1; }
+    .project-tech { color: var(--accent); font-size: 0.88rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.9rem; display: block; }
+    .project-info ul { list-style: none; margin-bottom: 1.2rem; }
+    .project-info li { position: relative; padding-left: 1.3rem; margin-bottom: 0.55rem; font-size: 0.92rem; color: #b3b3b3; font-weight: 300; line-height: 1.5; }
+    .project-info li::before { content: '►'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 4px; }
     
-    .btn-group { display: flex; gap: 1rem; }
-    .btn { padding: 0.8rem 1.8rem; border: 1px solid var(--accent); color: var(--accent); text-transform: uppercase; font-size: 0.9rem; font-weight: 500; letter-spacing: 2px; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-group { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn { padding: 0.7rem 1.4rem; border: 1px solid var(--accent); color: var(--accent); text-transform: uppercase; font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
     .btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(173, 255, 47, 0.4); }
 
-    /* Skills & Languages Shared */
-    .skills-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 1rem; }
+    /* Skills */
     .skill-block { margin-bottom: 2rem; }
-    .skill-block h5 { font-family: var(--font-display); font-size: 2rem; color: #fff; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; letter-spacing: 1px; }
     .pill-container { display: flex; flex-wrap: wrap; gap: 0.8rem; }
     .pill { padding: 0.6rem 1.4rem; border: 1px solid rgba(255,255,255,0.2); font-size: 0.95rem; color: #ccc; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 0.5rem; background: rgba(0,0,0,0.5); }
     .pill:hover { border-color: var(--accent); color: #000; background: var(--accent); font-weight: 600; transform: translateY(-3px); }
@@ -208,52 +382,99 @@
     }
     .btn-solid:hover { background: #fff; color: #000; box-shadow: 0 0 25px rgba(255,255,255,0.5); transform: scale(1.05); }
 
-    .contact-socials {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-    
-    footer { position: absolute; bottom: 20px; width: 100%; text-align: center; font-size: 0.85rem; color: #666; letter-spacing: 2px; left: 0; text-transform: uppercase; padding: 0 1rem;}
+    .contact-socials { display: flex; justify-content: center; gap: 1.2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    footer { position: absolute; bottom: 20px; width: 100%; text-align: center; font-size: 0.85rem; color: #666; letter-spacing: 2px; left: 0; text-transform: uppercase; padding: 0 1rem; }
 
-    /* NAVIGATION DOTS */
+    /* DESKTOP NAVIGATION DOTS */
     .nav-dots { position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1rem; z-index: 999; }
     .nav-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease; cursor: pointer; position: relative; }
     .nav-dot::after { content: attr(data-label); position: absolute; right: 25px; top: 50%; transform: translateY(-50%); color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; white-space: nowrap; font-family: var(--font-display); background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 4px;}
     .nav-dot:hover::after { opacity: 1; }
     .nav-dot.active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px rgba(173, 255, 47, 0.6); }
 
+    /* MOBILE QUICK-NAV BAR (HIDDEN ON DESKTOP) */
+    .mobile-quick-nav { display: none; }
+
     /* RESPONSIVE LAYOUT FIXES */
     @media (max-width: 900px) {
-      /* Mobile Hero Fix: Image on top, Text centered below */
-      .hero-layout {
-        flex-direction: column-reverse; 
-        text-align: center;
-        gap: 1.5rem;
+      .scroll-container {
+        scroll-snap-type: y proximity;
       }
-      .hero-text-box {
-        text-align: center;
+      .section {
+        height: auto;
+        min-height: 100dvh;
+        padding: 4.5rem 1.25rem 3.5rem;
+        overflow-y: visible;
       }
-      .social-links {
-        justify-content: center;
+      .mobile-quick-nav {
+        display: flex;
+        position: fixed;
+        top: 0.75rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        gap: 0.25rem;
+        padding: 0.35rem 0.6rem;
+        background: rgba(10, 10, 10, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(173, 255, 47, 0.25);
+        border-radius: 999px;
       }
+      .mobile-quick-nav button {
+        background: none;
+        border: none;
+        color: #ccc;
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        transition: all 0.25s ease;
+      }
+      .mobile-quick-nav button.active {
+        background: var(--accent);
+        color: #000;
+        font-weight: 600;
+      }
+
+      .hero-layout { flex-direction: column-reverse; text-align: center; gap: 1.5rem; }
+      .hero-text-box { text-align: center; }
+      .hero-actions { justify-content: center; }
+      .social-links { justify-content: center; }
       .hero-image {
-        max-height: 45vh;
+        max-height: 40vh;
         -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
         mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
       }
+      .scroll-cue { bottom: 0.9rem; }
 
-      .project-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-      .project-img-wrapper img { height: 200px; }
-      .skills-container { grid-template-columns: 1fr; gap: 1rem; }
+      .projects-header { flex-direction: column; align-items: flex-start; }
+      .coverflow-stage { height: 590px; }
+      .coverflow-card {
+        width: 94%;
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+        padding: 1.2rem;
+      }
+      .coverflow-card.is-prev {
+        transform: translateX(-22%) translateZ(-120px) scale(0.84) rotateY(16deg);
+        opacity: 0.22;
+      }
+      .coverflow-card.is-next {
+        transform: translateX(22%) translateZ(-120px) scale(0.84) rotateY(-16deg);
+        opacity: 0.22;
+      }
+      .project-img-wrapper img { height: 175px; }
+      .project-info h4 { font-size: 2rem; }
       .nav-dots { display: none; }
       .about-text { font-size: 1.1rem; }
-      .content-wrapper { padding: 0 1rem; }
+      .content-wrapper { padding: 0 0.5rem; }
       .huge-heading { font-size: 28vw; }
       .contact-wrapper p { font-size: 1.1rem; padding: 0 1rem; margin-bottom: 1.5rem; }
       .btn-solid { margin-bottom: 1.5rem; padding: 1rem 2.5rem; }
-      .contact-socials { gap: 1rem; margin-bottom: 2.5rem; }
+      .contact-socials { gap: 0.9rem; margin-bottom: 3rem; }
     }
   </style>
 </head>
@@ -264,7 +485,15 @@
   <canvas id="bg-canvas"></canvas>
   <div class="film-grain"></div>
 
-  <!-- Pagination Dots -->
+  <!-- Mobile Quick-Jump Nav -->
+  <nav class="mobile-quick-nav" aria-label="Quick navigation">
+    <button class="mq-btn active" onclick="scrollToSection(1)">About</button>
+    <button class="mq-btn" onclick="scrollToSection(3)">Skills</button>
+    <button class="mq-btn" onclick="scrollToSection(4)">Projects</button>
+    <button class="mq-btn" onclick="scrollToSection(6)">Contact</button>
+  </nav>
+
+  <!-- Desktop Pagination Dots (7 Slides) -->
   <div class="nav-dots">
     <div class="nav-dot active" data-label="Home" onclick="scrollToSection(0)"></div>
     <div class="nav-dot" data-label="About" onclick="scrollToSection(1)"></div>
@@ -272,8 +501,7 @@
     <div class="nav-dot" data-label="Skills" onclick="scrollToSection(3)"></div>
     <div class="nav-dot" data-label="Projects" onclick="scrollToSection(4)"></div>
     <div class="nav-dot" data-label="Education" onclick="scrollToSection(5)"></div>
-    <div class="nav-dot" data-label="Languages" onclick="scrollToSection(6)"></div>
-    <div class="nav-dot" data-label="Contact" onclick="scrollToSection(7)"></div>
+    <div class="nav-dot" data-label="Contact" onclick="scrollToSection(6)"></div>
   </div>
 
   <main class="scroll-container" id="scrollContainer">
@@ -284,35 +512,47 @@
       <div class="content-wrapper">
         
         <div class="hero-layout">
-          <!-- Text Box (Left Desktop / Bottom Mobile) -->
           <div class="hero-text-box">
             <p class="hero-greeting">Hi! my name is</p>
             <h1>Muhammed Anzil</h1>
             <h2>I am a <span class="highlight">Full Stack Developer</span></h2>
             
-            <div class="social-links">
-              <a href="mailto:muhammedanzil.official@gmail.com" class="social-link interactive" aria-label="Email" title="Email Me">
-                <i class="ri-mail-line"></i>
+            <div class="hero-actions">
+              <a href="Muhammed_Anzil_Resume.pdf" download class="btn-cv interactive">
+                <i class="ri-download-line"></i> Download CV
               </a>
-              <a href="tel:+917510423936" class="social-link interactive" aria-label="Phone" title="Call Me">
-                <i class="ri-phone-line"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/muhammed-anzil-2562a840a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link interactive" aria-label="LinkedIn" target="_blank">
-                <i class="ri-linkedin-fill"></i>
-              </a>
-              <a href="https://www.instagram.com/anzil.muhammd?igsh=MWNocDkyeDU4aHlsMQ==&igsi=MWNocDkyeDU4aHlsMQ==" class="social-link interactive" aria-label="Instagram" target="_blank">
-                <i class="ri-instagram-line"></i>
-              </a>
+
+              <div class="social-links">
+                <a href="mailto:muhammedanzil.official@gmail.com" class="social-link interactive" aria-label="Email" title="Email Me">
+                  <i class="ri-mail-line"></i>
+                </a>
+                <a href="tel:+917510423936" class="social-link interactive" aria-label="Phone" title="Call Me">
+                  <i class="ri-phone-line"></i>
+                </a>
+                <a href="https://github.com/Muhammed-anzil" class="social-link interactive" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+                  <i class="ri-github-fill"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/muhammed-anzil-2562a840a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link interactive" aria-label="LinkedIn" title="LinkedIn">
+                  <i class="ri-linkedin-fill"></i>
+                </a>
+                <a href="https://www.instagram.com/anzil.muhammd?igsh=MWNocDkyeDU4aHlsMQ==&igsi=MWNocDkyeDU4aHlsMQ==" class="social-link interactive" aria-label="Instagram" title="Instagram">
+                  <i class="ri-instagram-line"></i>
+                </a>
+              </div>
             </div>
           </div>
 
-          <!-- Image Box (Right Desktop / Top Mobile) -->
           <div class="hero-image-box">
             <img src="anzilneon.png" alt="Muhammed Anzil" class="hero-image interactive" />
           </div>
         </div>
 
       </div>
+
+      <button class="scroll-cue interactive" onclick="scrollToSection(1)" aria-label="Scroll to About">
+        <span>Scroll</span>
+        <i class="ri-arrow-down-line"></i>
+      </button>
     </section>
 
     <!-- 2. ABOUT SECTION -->
@@ -321,7 +561,7 @@
       <div class="content-wrapper">
         <h3>About Me</h3>
         <p class="about-text">
-          I am a Python Django Full Stack Developer with hands-on experience building robust, responsive web applications. My technical foundation spans across modern frontend design using React, HTML, CSS, JavaScript, and Bootstrap, to secure and efficient backend architecture utilizing Django, Django ORM, REST API, and MySQL databases. I am deeply passionate about writing clean, maintainable code, solving complex architectural problems, and continuously adapting to the latest web technologies.
+          I am a Python Django Full Stack Developer with hands-on experience building robust, responsive web applications. My technical foundation spans across modern frontend design using React, Next.js, HTML, CSS, JavaScript, and Bootstrap, to secure and efficient backend architecture utilizing Django, Django ORM, Django REST Framework, and MySQL databases. I am deeply passionate about writing clean, maintainable code, solving complex architectural problems, and continuously adapting to the latest web technologies.
         </p>
       </div>
     </section>
@@ -337,7 +577,7 @@
           <div class="edu-org">Luminar Technolab</div>
           <div class="edu-date">June 2026 - Present</div>
           <p class="edu-desc">
-            Developed end-to-end full-stack web applications utilizing Python, Django, REST APIs, and modern frontend technologies including React JS, HTML, CSS, and JavaScript.
+            Developed end-to-end full-stack web applications utilizing Python, Django, Django REST Framework, and modern frontend technologies including React JS, HTML, CSS, and JavaScript.
           </p>
         </div>
       </div>
@@ -355,13 +595,16 @@
             <span class="pill interactive"><i class="ri-code-s-slash-line"></i> C</span>
             <span class="pill interactive"><i class="ri-code-s-slash-line"></i> C++</span>
             <span class="pill interactive"><i class="ri-reactjs-line"></i> React</span>
+            <span class="pill interactive"><i class="ri-nextjs-line"></i> Next.js</span>
             <span class="pill interactive">Django</span>
+            <span class="pill interactive">Django REST Framework</span>
             <span class="pill interactive">Django ORM</span>
             <span class="pill interactive">REST API</span>
             <span class="pill interactive"><i class="ri-html5-line"></i> HTML</span>
             <span class="pill interactive"><i class="ri-css3-line"></i> CSS</span>
             <span class="pill interactive"><i class="ri-layout-row-line"></i> Bootstrap</span>
             <span class="pill interactive"><i class="ri-database-2-line"></i> MySQL</span>
+            <span class="pill interactive"><i class="ri-send-plane-line"></i> Postman</span>
             <span class="pill interactive"><i class="ri-git-branch-line"></i> Git</span>
             <span class="pill interactive"><i class="ri-github-fill"></i> GitHub</span>
           </div>
@@ -369,34 +612,93 @@
       </div>
     </section>
 
-    <!-- 5. PROJECTS SECTION -->
+    <!-- 5. PROJECTS SECTION (3D COVERFLOW AUTO-SLIDER) -->
     <section class="section" id="projects">
       <div class="huge-heading">WORK</div>
       <div class="content-wrapper">
-        <h3>Selected Project</h3>
-        <div class="project-grid">
-          <div class="project-img-wrapper interactive">
-            <img src="homzo.jpeg" alt="E-Commerce Project Preview" />
+        <div class="projects-header">
+          <h3>Selected Projects</h3>
+          <div class="project-controls">
+            <div class="project-tabs">
+              <button class="project-tab active interactive" onclick="goToProject(0)">01. Homezo</button>
+              <button class="project-tab interactive" onclick="goToProject(1)">02. Wearly</button>
+              <button class="project-tab interactive" onclick="goToProject(2)">03. HallEase</button>
+            </div>
+            <button class="deck-arrow interactive" onclick="stepProject(-1)" aria-label="Previous project">
+              <i class="ri-arrow-left-s-line"></i>
+            </button>
+            <button class="deck-arrow interactive" onclick="stepProject(1)" aria-label="Next project">
+              <i class="ri-arrow-right-s-line"></i>
+            </button>
           </div>
-          <div class="project-info">
-            <h4>E-Commerce Web Application</h4>
-            <span class="project-tech">Python · Django · MySQL · JS</span>
-            <ul>
-              <li>Developed a full-stack e-commerce web application using <strong>Python</strong> and <strong>Django (MVT architecture)</strong> with a responsive frontend built in <strong>HTML5, CSS3, JavaScript, and Bootstrap</strong>.</li>
-              <li>Engineered secure <strong>user authentication</strong>, <strong>CRUD operations</strong> for dynamic product management, and a session-based shopping cart and checkout workflow.</li>
-              <li>Designed and integrated a relational <strong>MySQL</strong> database using <strong>Django ORM</strong> for optimized querying, order tracking, and reliable data management.</li>
-              <li><strong>Tech Stack:</strong> Python, Django, Django ORM, MySQL, JavaScript, HTML5, CSS3, Bootstrap, Git.</li>
-            </ul>
-            <div class="btn-group">
-              <a href="#" class="btn interactive"><i class="ri-external-link-line"></i> Live Site</a>
-              <a href="https://github.com/Muhammed-anzil/Homzo" class="btn interactive"><i class="ri-github-fill"></i> Source Code</a>
+        </div>
+
+        <div class="coverflow-stage" id="coverflowStage">
+          <!-- PROJECT 1: HOMEZO -->
+          <div class="coverflow-card is-active interactive" onclick="goToProject(0)">
+            <div class="project-img-wrapper">
+              <img src="homzo.jpeg" alt="Homezo E-Commerce Project Preview" loading="lazy" />
+            </div>
+            <div class="project-info">
+              <h4>Homezo — E-Commerce App</h4>
+              <span class="project-tech">Python · Django · MySQL · JS</span>
+              <ul>
+                <li>Full-stack e-commerce app built with <strong>Python</strong>, <strong>Django (MVT)</strong>, <strong>HTML5, CSS3, JavaScript, and Bootstrap</strong>.</li>
+                <li>Secure <strong>user authentication</strong>, <strong>CRUD</strong> product management, and session-based cart and checkout.</li>
+                <li>Relational <strong>MySQL</strong> database via <strong>Django ORM</strong> for optimized querying and order tracking.</li>
+              </ul>
+              <div class="btn-group">
+                <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> Live Site</a>
+                <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Source Code</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: WEARLY -->
+          <div class="coverflow-card is-next interactive" onclick="goToProject(1)">
+            <div class="project-img-wrapper">
+              <img src="wearly.jpeg" alt="Wearly Occasion-Wear Rental Preview" loading="lazy" />
+            </div>
+            <div class="project-info">
+              <h4>Wearly — Outfit Rental App</h4>
+              <span class="project-tech">Next.js · React · JavaScript · CSS</span>
+              <ul>
+                <li>Occasion-wear rental web app built with <strong>Next.js</strong> and <strong>React</strong> using modular, responsive UI components.</li>
+                <li>Dynamic <strong>category browsing</strong>, real-time <strong>search filtering</strong>, outfit detail views, and a <strong>localStorage wishlist</strong>.</li>
+                <li>End-to-end <strong>booking workflow</strong> with booking and confirmation pages optimized for <strong>Vercel</strong>.</li>
+              </ul>
+              <div class="btn-group">
+                <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> Live Site</a>
+                <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Source Code</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: HALLEASE -->
+          <div class="coverflow-card is-prev interactive" onclick="goToProject(2)">
+            <div class="project-img-wrapper">
+              <img src="hallease.jpeg" alt="HallEase Venue Booking API Preview" loading="lazy" />
+            </div>
+            <div class="project-info">
+              <h4>HallEase — Venue Booking API</h4>
+              <span class="project-tech">Python · Django · DRF · MySQL</span>
+              <ul>
+                <li>Scalable backend <strong>REST API</strong> for venue and auditorium booking built with <strong>Django</strong> and <strong>DRF</strong>.</li>
+                <li><strong>Custom user roles</strong> and role-based access control for admins, venue owners, and customers.</li>
+                <li>Real-time <strong>availability checks</strong>, <strong>booking conflict validation</strong>, and <strong>payment receipt</strong> endpoints.</li>
+              </ul>
+              <div class="btn-group">
+                <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> API Docs</a>
+                <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Source Code</a>
+              </div>
             </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- 6. EDUCATION SECTION -->
+    <!-- 6. EDUCATION & LANGUAGES SECTION -->
     <section class="section" id="education">
       <div class="huge-heading">EDUCATION</div>
       <div class="content-wrapper">
@@ -407,26 +709,19 @@
           <div class="edu-org">WMO Arts and Science College, Kappumchal (Kannur University)</div>
           <div class="edu-date">June 2023 - April 2026</div>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. LANGUAGES SECTION -->
-    <section class="section" id="languages">
-      <div class="huge-heading">LANGUAGES</div>
-      <div class="content-wrapper">
-        <h3>Spoken Languages</h3>
-        <p style="margin-bottom: 2rem;">Fluent communication for seamless collaboration.</p>
-        <div class="skill-block">
-          <div class="pill-container" style="gap: 1.5rem;">
-            <span class="pill interactive" style="font-size: 1.2rem; padding: 1rem 2rem;">English</span>
-            <span class="pill interactive" style="font-size: 1.2rem; padding: 1rem 2rem;">Malayalam</span>
-            <span class="pill interactive" style="font-size: 1.2rem; padding: 1rem 2rem;">Hindi</span>
+        <div class="lang-inline-block">
+          <h5>Spoken Languages</h5>
+          <div class="pill-container">
+            <span class="pill interactive">English</span>
+            <span class="pill interactive">Malayalam</span>
+            <span class="pill interactive">Hindi</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. CONTACT SECTION -->
+    <!-- 7. CONTACT SECTION -->
     <section class="section" id="contact">
       <div class="huge-heading">CONTACTS</div>
       <div class="content-wrapper contact-wrapper">
@@ -434,7 +729,7 @@
         <p>
           Looking to build something extraordinary? Let’s bring your ideas to life. Whether you have an exciting project in mind, need a full-stack developer, or just want to say hello—my inbox is always open.
         </p>
-        <a href="https://wa.me/917510423936?text=Hi%20Anzil,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" class="btn btn-solid interactive" target="_blank">
+        <a href="https://wa.me/917510423936?text=Hi%20Anzil,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" class="btn btn-solid interactive" target="_blank" rel="noopener noreferrer">
           <i class="ri-whatsapp-line" style="margin-right: 8px;"></i> SAY HELLO
         </a>
 
@@ -445,10 +740,13 @@
           <a href="tel:+917510423936" class="social-link interactive" aria-label="Phone" title="Call Me">
             <i class="ri-phone-line"></i>
           </a>
-          <a href="https://www.linkedin.com/in/muhammed-anzil-2562a840a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link interactive" aria-label="LinkedIn" target="_blank">
+          <a href="https://github.com/Muhammed-anzil" class="social-link interactive" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+            <i class="ri-github-fill"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammed-anzil-2562a840a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link interactive" aria-label="LinkedIn" title="LinkedIn">
             <i class="ri-linkedin-fill"></i>
           </a>
-          <a href="https://www.instagram.com/anzil.muhammd?igsh=MWNocDkyeDU4aHlsMQ==&igsi=MWNocDkyeDU4aHlsMQ==" class="social-link interactive" aria-label="Instagram" target="_blank">
+          <a href="https://www.instagram.com/anzil.muhammd?igsh=MWNocDkyeDU4aHlsMQ==&igsi=MWNocDkyeDU4aHlsMQ==" class="social-link interactive" aria-label="Instagram" title="Instagram">
             <i class="ri-instagram-line"></i>
           </a>
         </div>
@@ -463,6 +761,82 @@
   <script>
     // Set Current Year
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ----------------------------------------------------
+    // 3D DEPTH DECK / COVERFLOW AUTO-SLIDER (2 SECONDS + SWIPE)
+    // ----------------------------------------------------
+    const coverflowCards = document.querySelectorAll('.coverflow-card');
+    const projectTabs = document.querySelectorAll('.project-tab');
+    const coverflowStage = document.getElementById('coverflowStage');
+    let activeProject = 0;
+    let projectAutoTimer = null;
+    let touchStartX = 0;
+
+    function updateCoverflow() {
+      const total = coverflowCards.length;
+      const prevIdx = (activeProject - 1 + total) % total;
+      const nextIdx = (activeProject + 1) % total;
+
+      coverflowCards.forEach((card, i) => {
+        card.classList.remove('is-active', 'is-prev', 'is-next');
+        if (i === activeProject) card.classList.add('is-active');
+        else if (i === prevIdx) card.classList.add('is-prev');
+        else if (i === nextIdx) card.classList.add('is-next');
+      });
+
+      projectTabs.forEach((tab, i) => {
+        tab.classList.toggle('active', i === activeProject);
+      });
+    }
+
+    function startProjectAutoSlide() {
+      stopProjectAutoSlide();
+      projectAutoTimer = setInterval(() => {
+        activeProject = (activeProject + 1) % coverflowCards.length;
+        updateCoverflow();
+      }, 2000);
+    }
+
+    function stopProjectAutoSlide() {
+      if (projectAutoTimer) {
+        clearInterval(projectAutoTimer);
+        projectAutoTimer = null;
+      }
+    }
+
+    window.goToProject = function(index) {
+      activeProject = index;
+      updateCoverflow();
+      startProjectAutoSlide();
+    };
+
+    window.stepProject = function(delta) {
+      const total = coverflowCards.length;
+      activeProject = (activeProject + delta + total) % total;
+      updateCoverflow();
+      startProjectAutoSlide();
+    };
+
+    // Pause on hover & support touch swipe left/right
+    coverflowStage.addEventListener('mouseenter', stopProjectAutoSlide);
+    coverflowStage.addEventListener('mouseleave', startProjectAutoSlide);
+
+    coverflowStage.addEventListener('touchstart', (e) => {
+      stopProjectAutoSlide();
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    coverflowStage.addEventListener('touchend', (e) => {
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diffX) > 40) {
+        stepProject(diffX < 0 ? 1 : -1);
+      } else {
+        startProjectAutoSlide();
+      }
+    }, { passive: true });
+
+    updateCoverflow();
+    startProjectAutoSlide();
 
     // Custom Cursor & Mouse Coordinates
     const cursorDot = document.getElementById('cursor-dot');
@@ -482,13 +856,15 @@
       el.addEventListener('mouseleave', () => body.classList.remove('cursor-hover'));
     });
 
-    // Intersection Observer to highlight the active Pagination Dot
+    // Intersection Observer for Desktop Dots & Mobile Quick-Nav
     const sections = document.querySelectorAll('.section');
     const navDots = document.querySelectorAll('.nav-dot');
-    
+    const mqButtons = document.querySelectorAll('.mq-btn');
+    const mqSectionMap = [1, 3, 4, 6]; // About, Skills, Projects, Contact
+
     const observerOptions = {
       root: document.getElementById('scrollContainer'),
-      threshold: 0.5 
+      threshold: 0.45
     };
 
     const sectionObserver = new IntersectionObserver((entries) => {
@@ -496,23 +872,29 @@
         if (entry.isIntersecting) {
           const index = Array.from(sections).indexOf(entry.target);
           navDots.forEach(dot => dot.classList.remove('active'));
-          if(navDots[index]) navDots[index].classList.add('active');
+          if (navDots[index]) navDots[index].classList.add('active');
+
+          const mqIdx = mqSectionMap.indexOf(index);
+          if (mqIdx !== -1) {
+            mqButtons.forEach(btn => btn.classList.remove('active'));
+            mqButtons[mqIdx].classList.add('active');
+          }
         }
       });
     }, observerOptions);
 
-    sections.forEach(section => {
-      sectionObserver.observe(section);
-    });
+    sections.forEach(section => sectionObserver.observe(section));
 
-    // Pagination Dot Click Scroll
+    // Smooth Scroll Navigation
     window.scrollToSection = function(index) {
       const container = document.getElementById('scrollContainer');
       const target = sections[index];
-      container.scrollTo({
-        top: target.offsetTop,
-        behavior: 'smooth'
-      });
+      if (target) {
+        container.scrollTo({
+          top: target.offsetTop,
+          behavior: 'smooth'
+        });
+      }
     };
 
     // ----------------------------------------------------
@@ -542,27 +924,22 @@
     }
 
     function animateCanvas() {
-      // Clear the canvas for the next frame
       ctx.clearRect(0, 0, width, height);
 
       for(let i = 0; i < particles.length; i++) {
         let p = particles[i];
         
-        // Move particles
         p.x += p.vx;
         p.y += p.vy;
         
-        // Bounce off walls
         if(p.x < 0 || p.x > width) p.vx = -p.vx;
         if(p.y < 0 || p.y > height) p.vy = -p.vy;
         
-        // Draw Particle (The Glowing Dots)
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(173, 255, 47, 0.8)';
         ctx.fill();
 
-        // Connect particles to each other
         for(let j = i + 1; j < particles.length; j++) {
           let p2 = particles[j];
           let dist = Math.sqrt((p.x - p2.x) ** 2 + (p.y - p2.y) ** 2);
@@ -571,14 +948,12 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            // Dynamic opacity based on distance
             ctx.strokeStyle = `rgba(173, 255, 47, ${0.2 - dist/130 * 0.2})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
 
-        // Connect particles to mouse cursor for interactive feel
         let mouseDist = Math.sqrt((p.x - mouseX) ** 2 + (p.y - mouseY) ** 2);
         if(mouseDist < 200) {
           ctx.beginPath();
@@ -588,7 +963,6 @@
           ctx.lineWidth = 1.2;
           ctx.stroke();
           
-          // Slight attraction to mouse
           p.x -= (p.x - mouseX) * 0.003;
           p.y -= (p.y - mouseY) * 0.003;
         }
@@ -596,10 +970,8 @@
       requestAnimationFrame(animateCanvas);
     }
 
-    // Handle window resize properly
     window.addEventListener('resize', initCanvas);
     
-    // Initialize and start animation loop
     initCanvas();
     animateCanvas();
   </script>
