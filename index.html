@@ -74,6 +74,9 @@
       overflow-x: clip;
       position: relative;
     }
+    body.drawer-open {
+      overflow: hidden;
+    }
 
     /* CUSTOM SCROLLBAR */
     ::-webkit-scrollbar { width: 6px; }
@@ -524,7 +527,7 @@
        ===================================================== */
     .cinema-wrapper {
       position: relative;
-      height: 400vh; /* Adjusted runway for 4 projects */
+      height: 400vh;
       width: 100%;
     }
 
@@ -663,11 +666,17 @@
       color: #fff;
       margin-bottom: 0.75rem;
     }
+    .project-summary {
+      font-size: 0.98rem;
+      color: #c5c5c5;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
     .project-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
     .project-tag {
       font-family: var(--font-mono);
@@ -679,31 +688,14 @@
       letter-spacing: 0.5px;
     }
 
-    .project-info ul { list-style: none; margin-bottom: 1.35rem; }
-    .project-info li {
-      position: relative;
-      padding-left: 1.25rem;
-      margin-bottom: 0.55rem;
-      font-size: 0.94rem;
-      color: #bdbdbd;
-      font-weight: 300;
-      line-height: 1.55;
-    }
-    .project-info li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      top: 0;
-    }
-
-    .btn-group { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
     .btn {
-      padding: 0.68rem 1.35rem;
+      padding: 0.68rem 1.25rem;
       border: 1px solid var(--accent);
+      background: transparent;
       color: var(--accent);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -717,6 +709,187 @@
       color: #000;
       box-shadow: 0 0 16px rgba(173, 255, 47, 0.35);
     }
+    .btn-details {
+      background: rgba(173, 255, 47, 0.12);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-details i { color: var(--accent); transition: color 0.28s ease; }
+    .btn-details:hover {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-details:hover i { color: #000; }
+
+    /* =====================================================
+       SLIDE-OVER PROJECT DEEP DIVE DRAWER
+       ===================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .project-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100dvh;
+      width: min(560px, 100vw);
+      z-index: 2001;
+      background: rgba(10, 10, 10, 0.96);
+      border-left: 1px solid rgba(173, 255, 47, 0.28);
+      box-shadow: -24px 0 70px rgba(0, 0, 0, 0.85);
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 5, 5, 0.9);
+    }
+    .drawer-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      transition: all 0.25s ease;
+    }
+    .drawer-close:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #000;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.6rem;
+    }
+    .drawer-img-wrap {
+      border: 1px solid rgba(173, 255, 47, 0.22);
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      background: #0b0b0b;
+    }
+    .drawer-img-wrap img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      line-height: 0.98;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .drawer-tagline {
+      font-size: 0.98rem;
+      color: #cfcfcf;
+      margin-bottom: 1.25rem;
+      line-height: 1.65;
+    }
+    .drawer-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 1.4rem 0 0.7rem 0;
+      display: block;
+    }
+    .drawer-arch-box {
+      padding: 1rem 1.15rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2px solid var(--accent);
+      font-size: 0.93rem;
+      color: #d4d4d4;
+      line-height: 1.65;
+    }
+    .drawer-list {
+      list-style: none;
+    }
+    .drawer-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      color: #c8c8c8;
+      line-height: 1.6;
+    }
+    .drawer-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      top: 0;
+    }
+    .drawer-list code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      color: var(--accent);
+      background: rgba(173, 255, 47, 0.08);
+      padding: 0.1rem 0.35rem;
+    }
+    .drawer-note {
+      margin-top: 1.4rem;
+      padding: 0.9rem 1rem;
+      border: 1px dashed rgba(173, 255, 47, 0.35);
+      background: rgba(173, 255, 47, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #dffcc8;
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .drawer-note i { color: var(--accent); font-size: 1rem; margin-top: 1px; }
+
+    .drawer-footer {
+      padding: 1.15rem 1.6rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 5, 5, 0.95);
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .drawer-footer .btn { flex: 1; justify-content: center; }
 
     /* =====================================================
        5. EDUCATION & LANGUAGES
@@ -881,7 +1054,7 @@
       <a href="#about" class="nav-item interactive">About</a>
       <a href="#skills" class="nav-item interactive">Skills</a>
       <a href="#projects" class="nav-item interactive">Projects</a>
-      <a href="#education" class="nav-item interactive">Education</a>
+      <a href="#education" class="nav-item interactive">Edu</a>
       <a href="#contact" class="nav-item interactive">Contact</a>
     </div>
   </nav>
@@ -1032,14 +1205,15 @@
                   <span class="project-tag">JavaScript</span>
                   <span class="project-tag">Bootstrap</span>
                 </div>
-                <ul>
-                  <li>Full-stack e-commerce platform built with <strong>Python</strong> and <strong>Django (MVT architecture)</strong> paired with a responsive <strong>HTML5, CSS3, JS, and Bootstrap</strong> UI.</li>
-                  <li>Engineered secure <strong>user authentication</strong>, <strong>CRUD</strong> product management, and a session-based shopping cart and checkout workflow.</li>
-                  <li>Integrated a relational <strong>MySQL</strong> database via <strong>Django ORM</strong> for optimized querying and reliable order tracking.</li>
-                </ul>
+                <p class="project-summary">
+                  Full-stack e-commerce platform for local home-based workers built on Django MVT and MySQL, featuring secure auth, CRUD product management, and session-based checkout.
+                </p>
                 <div class="btn-group">
+                  <button class="btn btn-details interactive" onclick="openProjectDrawer('homezo')">
+                    <i class="ri-file-list-3-line"></i> Details
+                  </button>
                   <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> Live Site</a>
-                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Source Code</a>
+                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Code</a>
                 </div>
               </div>
             </article>
@@ -1058,14 +1232,43 @@
                   <span class="project-tag">Tailwind CSS</span>
                   <span class="project-tag">Django DRF</span>
                 </div>
-                <ul>
-                  <li>Full-stack occasion-wear rental platform built with a <strong>Next.js + TypeScript</strong> frontend and a <strong>Django REST Framework</strong> backend API.</li>
-                  <li>Implemented dynamic <strong>category browsing</strong>, real-time <strong>search filtering</strong>, outfit detail views, and a persistent <strong>wishlist</strong> system.</li>
-                  <li>Engineered end-to-end <strong>booking workflows</strong> and token authentication, deployed across <strong>Vercel</strong> and <strong>Render</strong>.</li>
-                </ul>
+                <p class="project-summary">
+                  Decoupled full-stack occasion-wear rental platform pairing a Next.js + TypeScript frontend on Vercel with a Django REST Framework API and token authentication on Render.
+                </p>
                 <div class="btn-group">
+                  <button class="btn btn-details interactive" onclick="openProjectDrawer('wearly')">
+                    <i class="ri-file-list-3-line"></i> Details
+                  </button>
                   <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> Live Site</a>
-                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Source Code</a>
+                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Code</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 03: HALLEASE -->
+            <article class="cinema-card interactive">
+              <div class="project-img-wrapper">
+                <img src="hallease.jpeg" alt="HallEase Venue Booking REST API" loading="lazy" />
+              </div>
+              <div class="project-info">
+                <span class="project-num">03 // HALLEASE</span>
+                <h4>Venue Booking REST API</h4>
+                <div class="project-tags">
+                  <span class="project-tag">Python</span>
+                  <span class="project-tag">Django</span>
+                  <span class="project-tag">DRF</span>
+                  <span class="project-tag">MySQL</span>
+                  <span class="project-tag">Postman</span>
+                </div>
+                <p class="project-summary">
+                  Scalable Django REST Framework backend API for venue and auditorium booking with custom user roles, real-time availability checks, and booking conflict validation.
+                </p>
+                <div class="btn-group">
+                  <button class="btn btn-details interactive" onclick="openProjectDrawer('hallease')">
+                    <i class="ri-file-list-3-line"></i> Details
+                  </button>
+                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> API Docs</a>
+                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Code</a>
                 </div>
               </div>
             </article>
@@ -1082,45 +1285,18 @@
                   <span class="project-tag">Node.js</span>
                   <span class="project-tag">SQLite</span>
                   <span class="project-tag">GSAP</span>
-                  <span class="project-tag">JavaScript</span>
                   <span class="project-tag">Razorpay & Stripe</span>
                   <span class="project-tag">Render</span>
                 </div>
-                <ul>
-                  <li>Built an animation-led sneaker storefront featuring <strong>The Stage</strong>—a <strong>GSAP + ScrollTrigger</strong> hero with <code>clip-path</code> color blooms, 3D cursor tilt, and 2-second auto-slide across 18 pairs.</li>
-                  <li>Engineered a zero-dependency <strong>Node.js (<code>node:http</code>)</strong> and built-in <strong>SQLite (<code>node:sqlite</code>)</strong> API with <code>scrypt</code> session auth, HMAC-verified <strong>Razorpay & Stripe</strong> webhooks, and automated tests.</li>
-                  <li>Implemented slide-in <strong>Quick View, Bag, and Account</strong> drawers, multi-parameter catalog filtering, order history, and an <strong>admin panel</strong>, deployed live on <strong>Render</strong>.</li>
-                </ul>
+                <p class="project-summary">
+                  Minimal, animation-led sneaker storefront featuring The Stage (18-pair GSAP showcase) backed by a zero-dependency Node.js + SQLite API, slide-in commerce drawers, and an admin panel.
+                </p>
                 <div class="btn-group">
+                  <button class="btn btn-details interactive" onclick="openProjectDrawer('stride')">
+                    <i class="ri-file-list-3-line"></i> Details
+                  </button>
                   <a href="https://stride-shop.onrender.com" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> Live Site</a>
-                  <a href="https://github.com/Muhammed-anzil/STRIDE-" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Source Code</a>
-                </div>
-              </div>
-            </article>
-
-                        <!-- PROJECT 03: HALLEASE -->
-            <article class="cinema-card interactive">
-              <div class="project-img-wrapper">
-                <img src="hallease.jpeg" alt="HallEase Venue Booking REST API" loading="lazy" />
-              </div>
-              <div class="project-info">
-                <span class="project-num">03 // HALLEASE</span>
-                <h4>Venue Booking REST API</h4>
-                <div class="project-tags">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Django</span>
-                  <span class="project-tag">DRF</span>
-                  <span class="project-tag">MySQL</span>
-                  <span class="project-tag">Postman</span>
-                </div>
-                <ul>
-                  <li>Architected a scalable backend <strong>REST API</strong> for venue and auditorium booking management using <strong>Python</strong>, <strong>Django</strong>, and <strong>DRF</strong>.</li>
-                  <li>Implemented <strong>custom user roles</strong> and role-based permissions for administrators, venue owners, and customers.</li>
-                  <li>Built real-time <strong>date/time availability checks</strong>, automated <strong>booking conflict validation</strong>, and structured <strong>payment receipt</strong> endpoints.</li>
-                </ul>
-                <div class="btn-group">
-                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line"></i> API Docs</a>
-                  <a href="https://github.com/Muhammed-anzil" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Source Code</a>
+                  <a href="https://github.com/Muhammed-anzil/STRIDE-" class="btn interactive" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill"></i> Code</a>
                 </div>
               </div>
             </article>
@@ -1196,10 +1372,173 @@
     <span>Kerala, India · Crafted with Precision</span>
   </footer>
 
+  <!-- SLIDE-OVER PROJECT DEEP DIVE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeProjectDrawer()"></div>
+  <aside class="project-drawer" id="projectDrawer" aria-hidden="true" role="dialog" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <span class="drawer-eyebrow" id="drawerEyebrow">01 // PROJECT</span>
+      <button class="drawer-close interactive" onclick="closeProjectDrawer()" aria-label="Close project details">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </aside>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Custom Cursor
+    // =====================================================
+    // PROJECT DEEP DIVE DATA & SLIDE-OVER DRAWER LOGIC
+    // =====================================================
+    const PROJECT_DETAILS = {
+      homezo: {
+        eyebrow: "01 // HOMEZO",
+        title: "E-Commerce Web Application",
+        tagline: "Full-stack e-commerce platform built for local home-based workers with Python, Django, and MySQL.",
+        image: "homzo.jpeg",
+        stack: ["Python", "Django (MVT)", "Django ORM", "MySQL", "JavaScript", "HTML5", "CSS3", "Bootstrap", "Git"],
+        architecture: "Monolithic Django MVT backend connected to a relational MySQL database via Django ORM, rendering responsive Bootstrap 5 templates enhanced with vanilla JavaScript.",
+        features: [
+          "<strong>Authentication & Roles:</strong> Secure user registration, login, and session-based access control for buyers and sellers.",
+          "<strong>Product & Catalog Management:</strong> Full CRUD workflows for listing, editing, and categorizing local handmade products.",
+          "<strong>Cart & Checkout Flow:</strong> Dynamic session-based shopping cart with quantity updates and order placement.",
+          "<strong>Relational MySQL Schema:</strong> Normalized tables for users, products, orders, and cart items queried via Django ORM."
+        ],
+        note: null,
+        liveLabel: "Live Site",
+        liveUrl: "https://github.com/Muhammed-anzil",
+        repoUrl: "https://github.com/Muhammed-anzil"
+      },
+      wearly: {
+        eyebrow: "02 // WEARLY",
+        title: "Occasion-Wear Rental Platform",
+        tagline: "Decoupled full-stack occasion-wear rental storefront with a Next.js + TypeScript frontend and Django REST Framework API.",
+        image: "wearly.jpeg",
+        stack: ["Next.js", "TypeScript", "Tailwind CSS", "Python", "Django", "DRF", "Token Auth", "SQLite", "Vercel", "Render"],
+        architecture: "Next.js App Router frontend hosted on Vercel consuming a Django REST Framework backend API on Render, secured with Token Authentication and django-cors-headers.",
+        features: [
+          "<strong>Discovery & Filtering:</strong> Dynamic category browsing, real-time search filtering, and dedicated outfit detail pages.",
+          "<strong>Auth & Wishlist:</strong> Full login/signup flows with DRF token authentication, user profile management, and persistent wishlist endpoints.",
+          "<strong>Rental Booking Workflow:</strong> End-to-end date-based outfit booking flow with booking history and confirmation views.",
+          "<strong>Production Deployment:</strong> Configured Gunicorn, WhiteNoise, Pillow media handling, and CORS origins across Vercel and Render."
+        ],
+        note: "Backend API is hosted on Render free tier — initial wake-up may take about a minute.",
+        liveLabel: "Live Site",
+        liveUrl: "https://github.com/Muhammed-anzil",
+        repoUrl: "https://github.com/Muhammed-anzil"
+      },
+      hallease: {
+        eyebrow: "03 // HALLEASE",
+        title: "Venue Booking REST API",
+        tagline: "Scalable Django REST Framework backend API for venue and auditorium booking, availability, and role-based access.",
+        image: "hallease.jpeg",
+        stack: ["Python", "Django", "Django REST Framework", "Django ORM", "MySQL", "Postman", "Git"],
+        architecture: "Modular REST API built with Django and DRF using custom serializers, role-based permission classes, and a relational MySQL database.",
+        features: [
+          "<strong>Role-Based Access Control:</strong> Custom user roles separating administrators, venue owners, and customers with scoped permissions.",
+          "<strong>Availability & Conflict Validation:</strong> Real-time date/time slot checks preventing double-bookings on the same venue.",
+          "<strong>Booking & Receipts:</strong> Structured reservation lifecycle endpoints with automated payment receipt records.",
+          "<strong>API Verification:</strong> Full endpoint suite documented and tested end-to-end using Postman collections."
+        ],
+        note: null,
+        liveLabel: "API Docs",
+        liveUrl: "https://github.com/Muhammed-anzil",
+        repoUrl: "https://github.com/Muhammed-anzil"
+      },
+      stride: {
+        eyebrow: "04 // STRIDE",
+        title: "Full-Stack Footwear Storefront",
+        tagline: "Minimal, animation-led sneaker store with a zero-dependency Node.js + SQLite backend and interactive 18-pair showcase.",
+        image: "stride.jpeg",
+        stack: ["JavaScript", "HTML5", "CSS3", "GSAP 3.15.1", "ScrollTrigger", "Node.js", "SQLite", "Razorpay", "Stripe", "Render"],
+        architecture: "Zero external npm dependencies on the backend — custom <code>node:http</code> server backed by Node's built-in <code>node:sqlite</code> (<code>DatabaseSync</code>), serving ES Module assets and REST endpoints on Node 24.",
+        features: [
+          "<strong>Modular 'The Stage' Hero (<code>hero.js</code>):</strong> 5 decoupled components showcasing 18 sneaker cutouts with <code>clip-path: circle()</code> tone-blooms, split-letter serif parallax, odometer counter, magnetic 3D tilt, and cursor lighting.",
+          "<strong>Motion & Accessibility:</strong> 2-second auto-slide (auto-pausing on interaction, open drawers, hidden tabs, or off-screen scroll), horizontal wheel, drag/touch swipe, keyboard arrows, and <code>prefers-reduced-motion</code> fallbacks.",
+          "<strong>Cohesive Slide-In Drawers:</strong> Matching right-side drawers for Quick View (UK size chips, wishlist heart, multi-photo dots), Bag (stock-capped quantity steppers, inline checkout), and Account (tabbed Sign in / Create account).",
+          "<strong>Storefront & Admin Workflows:</strong> Multi-parameter catalog filtering, instant search modal, <code>localStorage</code> persistence, order history/cancellation, and an admin panel for size-level stock, prices, and images.",
+          "<strong>Security & Testing:</strong> <code>scryptSync</code> + <code>timingSafeEqual</code> password hashing, <code>createHmac</code> verification for Stripe/Razorpay webhooks, and automated integration tests in <code>test.js</code>."
+        ],
+        note: "Hosted on Render free tier — initial wake-up may take about a minute.",
+        liveLabel: "Live Demo",
+        liveUrl: "https://stride-shop.onrender.com",
+        repoUrl: "https://github.com/Muhammed-anzil/STRIDE-"
+      }
+    };
+
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const projectDrawer = document.getElementById("projectDrawer");
+    const drawerEyebrow = document.getElementById("drawerEyebrow");
+    const drawerBody = document.getElementById("drawerBody");
+    const drawerFooter = document.getElementById("drawerFooter");
+
+    window.openProjectDrawer = function(key) {
+      const p = PROJECT_DETAILS[key];
+      if (!p) return;
+
+      drawerEyebrow.textContent = p.eyebrow;
+
+      const tagsHtml = p.stack.map(t => `<span class="project-tag">${t}</span>`).join("");
+      const featuresHtml = p.features.map(f => `<li>${f}</li>`).join("");
+      const noteHtml = p.note
+        ? `<div class="drawer-note"><i class="ri-information-line"></i><span>${p.note}</span></div>`
+        : "";
+
+      drawerBody.innerHTML = `
+        <div class="drawer-img-wrap">
+          <img src="${p.image}" alt="${p.title}" />
+        </div>
+        <h4 class="drawer-title" id="drawerTitle">${p.title}</h4>
+        <p class="drawer-tagline">${p.tagline}</p>
+
+        <span class="drawer-section-label">Tech Stack</span>
+        <div class="project-tags">${tagsHtml}</div>
+
+        <span class="drawer-section-label">Architecture</span>
+        <div class="drawer-arch-box">${p.architecture}</div>
+
+        <span class="drawer-section-label">Key Highlights</span>
+        <ul class="drawer-list">${featuresHtml}</ul>
+        ${noteHtml}
+      `;
+
+      drawerFooter.innerHTML = `
+        <a href="${p.liveUrl}" class="btn interactive" target="_blank" rel="noopener noreferrer">
+          <i class="ri-external-link-line"></i> ${p.liveLabel}
+        </a>
+        <a href="${p.repoUrl}" class="btn interactive" target="_blank" rel="noopener noreferrer">
+          <i class="ri-github-fill"></i> Source Code
+        </a>
+      `;
+
+      drawerBody.scrollTop = 0;
+      drawerBackdrop.classList.add("is-open");
+      projectDrawer.classList.add("is-open");
+      projectDrawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+    };
+
+    window.closeProjectDrawer = function() {
+      drawerBackdrop.classList.remove("is-open");
+      projectDrawer.classList.remove("is-open");
+      projectDrawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && projectDrawer.classList.contains("is-open")) {
+        closeProjectDrawer();
+      }
+    });
+
+    // Custom Cursor (delegated so dynamic drawer buttons also trigger hover)
     const cursorDot = document.getElementById("cursor-dot");
     const body = document.body;
 
@@ -1208,9 +1547,15 @@
       cursorDot.style.top = `${e.clientY}px`;
     });
 
-    document.querySelectorAll(".interactive, a, button").forEach((el) => {
-      el.addEventListener("mouseenter", () => body.classList.add("cursor-hover"));
-      el.addEventListener("mouseleave", () => body.classList.remove("cursor-hover"));
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest(".interactive, a, button")) {
+        body.classList.add("cursor-hover");
+      }
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest(".interactive, a, button")) {
+        body.classList.remove("cursor-hover");
+      }
     });
 
     // Scroll Reveal for vertical sections
@@ -1264,16 +1609,13 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const globalProgress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
 
-      // Top progress bar
       topProgress.style.width = `${globalProgress * 100}%`;
 
-      // Soft neon spotlight drifts smoothly with scroll depth
       const spotX = 20 + Math.sin(globalProgress * Math.PI * 2) * 30 + 35;
       const spotY = 18 + globalProgress * 64;
       spotlight.style.setProperty("--spot-x", `${spotX}%`);
       spotlight.style.setProperty("--spot-y", `${spotY}%`);
 
-      // Desktop Cinema Track (vertical scroll -> horizontal glide)
       if (window.innerWidth > 900) {
         const rect = cinemaWrapper.getBoundingClientRect();
         const scrollableDistance = cinemaWrapper.offsetHeight - window.innerHeight;
@@ -1302,7 +1644,6 @@
 
     window.addEventListener("resize", updateOnScroll);
 
-    // Update mobile project counter on horizontal swipe
     cinemaViewport.addEventListener("scroll", () => {
       if (window.innerWidth <= 900) {
         const maxScroll = cinemaViewport.scrollWidth - cinemaViewport.clientWidth;
